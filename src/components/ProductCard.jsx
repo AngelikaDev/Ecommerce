@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import './ProductCard.css';
 
-function ProductCard({ product }) {
+function ProductCard({ product, cart, setCart }) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isFavorite, setIsFavorite] = useState(false);
-  const [cartCount, setCartCount] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
 
   const hasMultipleImages = product.images.length > 1;
+  const cartQuantity = cart[product.id] || 0;
 
   const nextImage = (e) => {
     e.stopPropagation();
@@ -20,11 +20,23 @@ function ProductCard({ product }) {
   };
 
   const addToCart = () => {
-    setCartCount(prev => prev + 1);
+    setCart(prev => ({
+      ...prev,
+      [product.id]: (prev[product.id] || 0) + 1
+    }));
   };
 
   const removeFromCart = () => {
-    setCartCount(prev => prev - 1);
+    if (cartQuantity === 1) {
+      const newCart = { ...cart };
+      delete newCart[product.id];
+      setCart(newCart);
+    } else {
+      setCart(prev => ({
+        ...prev,
+        [product.id]: prev[product.id] - 1
+      }));
+    }
   };
 
   const formatPrice = (price) => {
@@ -71,14 +83,14 @@ function ProductCard({ product }) {
         <p className="product-price">{formatPrice(product.price)}</p>
         
         <div className="product-actions">
-          {cartCount === 0 ? (
+          {cartQuantity === 0 ? (
             <button className="add-to-cart-btn" onClick={addToCart}>
               Add to Cart
             </button>
           ) : (
             <div className="cart-controls">
               <button onClick={removeFromCart}>−</button>
-              <span>{cartCount} in cart</span>
+              <span>{cartQuantity} in cart</span>
               <button onClick={addToCart}>+</button>
             </div>
           )}

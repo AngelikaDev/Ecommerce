@@ -1,7 +1,7 @@
 .header {
   position: sticky;
   top: 0;
-    background: rgb(58, 110, 233);
+  background: white;
   box-shadow: 0 2px 10px rgba(0,0,0,0.1);
   z-index: 100;
 }
@@ -19,7 +19,8 @@
   font-size: 1.5rem;
   font-weight: bold;
   text-decoration: none;
-  color: #0b0808;
+  color: #333;
+  cursor: pointer;
 }
 
 .nav {
@@ -34,15 +35,32 @@
   cursor: pointer;
   padding: 0.5rem 1rem;
   transition: color 0.3s;
+  position: relative;
 }
 
 .nav-btn:hover {
   color: #007bff;
 }
 
+.nav-btn.active {
+  color: #007bff;
+  font-weight: bold;
+}
+
+.nav-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #007bff;
+}
+
 .header-icons {
   display: flex;
   gap: 1rem;
+  align-items: center;
 }
 
 .icon-btn {
@@ -50,4 +68,18 @@
   border: none;
   font-size: 1.5rem;
   cursor: pointer;
+  position: relative;
+  padding: 0.5rem;
+}
+
+.cart-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #ff4444;
+  color: white;
+  font-size: 0.7rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 50%;
+  transform: translate(25%, -25%);
 }
